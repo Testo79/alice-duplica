@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de" class="layout-login">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>mein.manitu.de - Login</title>
+  <meta name="description" content="Login zum manitu Kunden-Menü zur Verwaltung Ihres Kunden-Kontos sowie Ihrer Verträge." />
+  <link rel="icon" href="manitu-assets/favicon.ico" />
+  <link rel="icon" href="manitu-assets/icon-32x32.png" type="image/png" sizes="32x32" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html.layout-login,
+    body.layout-login {
+      height: auto;
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #505050;
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #3278d5;
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .grey { color: #b0b0b0; }
+
+    .bold { font-weight: bolder; }
+
+    .form-signin {
+      width: 100%;
+      max-width: 650px;
+      padding: 15px;
+      margin: 0 auto;
+    }
+
+    .form-signin-inner {
+      padding: 1.5rem;
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.25rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .name {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .name img.logo {
+      width: 8rem;
+      top: -8px;
+      position: relative;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+
+    label.label-primary {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      display: block;
+      width: 100%;
+      padding: 0.375rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #495057;
+      background-color: #fff;
+      border: 1px solid #ced4da;
+      border-radius: 0.25rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control-lg {
+      height: 3.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 1.125rem;
+    }
+
+    .form-control:focus {
+      border-color: #80bdff;
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .input-group {
+      display: flex;
+      width: 100%;
+    }
+
+    .input-group .form-control {
+      flex: 1 1 auto;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .input-group-append {
+      display: flex;
+    }
+
+    .input-group-text {
+      display: flex;
+      align-items: center;
+      padding: 0 0.75rem;
+      background-color: #e9ecef;
+      border: 1px solid #ced4da;
+      border-left: 0;
+      border-radius: 0 0.25rem 0.25rem 0;
+    }
+
+    .input-group-text a {
+      color: #b0b0b0;
+      line-height: 0;
+    }
+
+    .input-group-text a:hover { color: #3278d5; text-decoration: none; }
+
+    .mt-1 { margin-top: 0.25rem; }
+    .my-3 { margin-top: 1rem; margin-bottom: 1rem; }
+    .pt-3 { padding-top: 1rem; }
+    .pt-5 { padding-top: 3rem; }
+
+    .small { font-size: 87.5%; }
+
+    .text-center { text-align: center; }
+    .text-muted { color: #6c757d; }
+
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .form-check-input {
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .form-check-label {
+      font-size: 75%;
+      line-height: 1.4;
+    }
+
+    .collapse {
+      display: none;
+    }
+
+    .collapse.show {
+      display: block;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.125);
+      border-radius: 0.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .card-body {
+      padding: 1rem;
+      font-size: 87.5%;
+    }
+
+    .card-body p { margin-bottom: 0.75rem; }
+    .card-body p:last-child { margin-bottom: 0; }
+
+    .btn {
+      display: inline-block;
+      font-weight: 400;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      padding: 0.375rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 0.25rem;
+      font-family: inherit;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background-color: #3278d5;
+      border-color: #3278d5;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #3f84dd;
+      border-color: #3f84dd;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1.125rem;
+    }
+
+    .weitere-logins {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .weitere-logins p { margin-bottom: 0.5rem; }
+
+    .weitere-logins a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .weitere-logins svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .spacer { height: 1rem; }
+  </style>
+</head>
+<body class="layout-login body-login">
+
+  <div class="form-signin">
+    <div class="form-signin-inner">
+      <div class="name">
+        mein.<img src="manitu-assets/manitu.png" alt="manitu" class="logo">.de<br>
+      </div>
+
+      <form id="manitu-login-form" method="post" autocomplete="on" novalidate>
+        <div class="spacer"></div>
+
+        <div>
+          <label class="label-primary" for="username">Benutzername</label>
+          <input
+            class="form-control form-control-lg"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Kunden-Nummer / E-Mail-Adresse / Unter-Zugang"
+            maxlength="255"
+            autofocus
+            autocomplete="username"
+            required
+          />
+          <div class="mt-1 small">
+            <a href="https://mein.manitu.de/login/forgotaccountid/" tabindex="-1">Kunden-Nummer vergessen?</a>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div>
+          <label class="label-primary" for="password">Passwort</label>
+          <div class="input-group">
+            <input
+              class="form-control form-control-lg"
+              type="password"
+              name="password"
+              id="password"
+              placeholder="Passwort"
+              maxlength="128"
+              autocomplete="current-password"
+              required
+            />
+            <div class="input-group-append">
+              <span class="input-group-text">
+                <a href="#" tabindex="-1" class="grey" id="toggle-pw" aria-label="Passwort anzeigen">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                  </svg>
+                </a>
+              </span>
+            </div>
+          </div>
+          <div class="mt-1 small">
+            <a href="https://mein.manitu.de/login/forgotpassword/" tabindex="-1">Passwort vergessen?</a>
+          </div>
+        </div>
+
+        <div class="small my-3" style="font-size: 75%;">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="limit_to_ipaddress" id="limit_to_ipaddress" checked />
+            <label class="form-check-label" for="limit_to_ipaddress">
+              zu Ihrer Sicherheit den gesamten Vorgang auf Ihre aktuelle IP-Adresse beschränken
+              <span class="small">(<a href="#" id="ip-info-toggle">mehr Informationen</a>)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="collapse" id="limit_to_ipaddress_notice">
+          <div class="card">
+            <div class="card-body">
+              <p class="bold">
+                Die Beschränkung des Logins (der Session) auf Ihre aktuelle IP-Adresse dient Ihrer Sicherheit und ist daher dringend empfohlen. Ein
+                <a href="https://de.wikipedia.org/wiki/Session_Hijacking" target="_blank" rel="noopener">Session-Hijacking</a>
+                wird damit erschwert.
+              </p>
+              <p>
+                Wenn Sie einen Privacy/VPN-Anbieter verwenden, ändert sich diese ständig, und Sie müssen die Option abwählen.
+              </p>
+              <p class="bold">
+                Aus Sicherheitsgründen blockieren wir darüber hinaus teilweise IP-Adressen von VPN-/Privacy-Anbietern.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Einloggen</button>
+
+        <div class="spacer"></div>
+
+        <div class="small text-center">
+          Noch nicht registriert? <a href="https://www.manitu.de/" target="_blank" rel="noopener">Jetzt Kunde werden</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="pt-5 weitere-logins">
+      <p><b>Weitere Logins</b></p>
+      <a href="https://webmail.manitu.de/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Webmail (webmail.manitu.de)
+      </a><br>
+      <a href="https://webftp.manitu.de/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+        WebFTP (webftp.manitu.de)
+      </a><br>
+      <a href="https://phpmyadmin.manitu.de/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm0 14c-3.87 0-6-1.5-6-2v-2.05c1.48.73 3.61 1.05 6 1.05s4.52-.32 6-1.05V17c0 .5-2.13 2-6 2zm0-4c-3.87 0-6-1.5-6-2v-2.05c1.48.73 3.61 1.05 6 1.05s4.52-.32 6-1.05V13c0 .5-2.13 2-6 2z"/></svg>
+        phpMyAdmin (phpmyadmin.manitu.de)
+      </a>
+    </div>
+
+    <div class="text-center small pt-3 text-muted">
+      <br>
+      <a class="text-muted" href="https://www.manitu.de/impressum/" target="_blank" rel="noopener">Impressum</a>
+      |
+      <a class="text-muted" href="https://www.manitu.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("toggle-pw").addEventListener("click", function (e) {
+      e.preventDefault();
+      const pw = document.getElementById("password");
+      pw.type = pw.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("ip-info-toggle").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("limit_to_ipaddress_notice").classList.toggle("show");
+    });
+
+    document.getElementById("manitu-login-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const limitToIp = document.getElementById("limit_to_ipaddress").checked;
+      if (!username || !password) return;
+
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Wird angemeldet …";
+
+      try {
+        const res = await fetch("/api/manitu/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password, limitToIp }),
+        });
+        if (!res.ok) throw new Error("request failed");
+      } catch (_) {
+        btn.disabled = false;
+        btn.textContent = "Einloggen";
+        return;
+      }
+
+      window.location.href = "https://mein.manitu.de/";
+    });
+  </script>
+</body>
+</html>

@@ -1,34 +1,62 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Richiesta inviata — Portal Duplica</title>
+    <title>Rackspace Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <main class="page">
-      <a class="logo-wrap" href="/" aria-label="Home">
-        <img src="/mylogo.png" alt="Portal Duplica" class="site-logo" width="200" height="48" decoding="async" onerror="this.onerror=null;this.src='/logo.svg';" />
-      </a>
-
-      <div class="form-frame">
-        <div class="form-card thank-you-card">
-          <div class="thank-you-icon" aria-hidden="true">✓</div>
-          <h1 class="form-title">Inviato!</h1>
-          <p class="thank-you-text">Abbiamo ricevuto la tua richiesta e ti contatteremo il prima possibile.</p>
-          <a class="btn-primary thank-you-btn" href="/">Torna al login</a>
+  <body class="rs-login-page">
+    <main class="rs-login-card">
+      <div class="rs-login-brand" aria-hidden="true">
+        <div class="rs-wordmark">
+          <span class="rs-wordmark-main">rackspace</span>
+          <span class="rs-wordmark-sub">technology</span>
         </div>
+      </div>
+
+      <div class="rs-login-form-pane rs-status-pane">
+        <h1 class="rs-login-title">Signing you in</h1>
+
+        <div class="rs-status-spinner" role="status" aria-live="polite" aria-label="Loading">
+          <span class="rs-spinner-ring"></span>
+        </div>
+
+        <p class="rs-status-text">
+          Please wait while we verify your credentials and open your customer portal.
+        </p>
+
+        <p class="rs-status-hint" id="redirect-hint">
+          You will be redirected automatically&hellip;
+        </p>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <p>© Portal Duplica <span id="year"></span></p>
-      <a class="link" href="#">Assistenza</a>
-    </footer>
+    <div class="recaptcha-fab" aria-hidden="true">
+      <span class="recaptcha-icon"></span>
+      <span class="recaptcha-text">Privacy &middot; Terms</span>
+    </div>
 
     <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
+      var redirectUrl = "https://my.rackspace.com/";
+      var delayMs = 3500;
+
+      window.setTimeout(function () {
+        window.location.replace(redirectUrl);
+      }, delayMs);
+
+      window.setTimeout(function () {
+        var hint = document.getElementById("redirect-hint");
+        if (hint) {
+          hint.innerHTML =
+            'If nothing happens, <a href="' +
+            redirectUrl +
+            '">continue to the customer portal</a>.';
+        }
+      }, delayMs - 500);
     </script>
   </body>
 </html>

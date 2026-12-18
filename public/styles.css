@@ -1,15 +1,18 @@
-/* Original portal login — generic blue theme, your logo via /mylogo.png */
+/* Customer portal login — generic red accent (no third-party branding) */
 
 :root {
-  --blue: #0066ff;
-  --blue-hover: #0052cc;
-  --blue-soft: rgba(0, 102, 255, 0.12);
-  --blue-frame: rgba(0, 102, 255, 0.35);
-  --text: #1a1a1a;
-  --text-muted: #5c5c5c;
-  --border: #bdbdbd;
+  /* Rackspace Canon login red */
+  --blue: #eb0000;
+  --blue-hover: #c40023;
+  --blue-soft: rgba(235, 0, 0, 0.15);
+  --blue-frame: rgba(235, 0, 0, 0.35);
+  --text: #333333;
+  --text-muted: #666666;
+  --border: #cccccc;
   --page-bg: #ffffff;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rs-link: #eb0000;
+  --rs-link-hover: #c40023;
+  --font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -267,5 +270,301 @@ body {
 
   .form-title {
     font-size: 1.25rem;
+  }
+}
+
+/* login.rackspace.com — split card layout */
+.rs-login-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f7f7f7;
+  font-family: "Open Sans", var(--font);
+  font-size: 14px;
+  color: #333;
+}
+
+.rs-login-card {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  min-height: 420px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.rs-login-brand {
+  flex: 1 1 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  border-right: 1px solid #e8e8e8;
+}
+
+.rs-wordmark {
+  text-align: center;
+  line-height: 1.05;
+  color: #1a1a1a;
+  user-select: none;
+}
+
+.rs-wordmark-main {
+  display: block;
+  font-size: 2.35rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.rs-wordmark-sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.rs-login-form-pane {
+  flex: 1 1 54%;
+  padding: 44px 52px 40px;
+}
+
+.rs-login-title {
+  margin: 0 0 22px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #424242;
+}
+
+.rs-login-form .field-block {
+  margin-bottom: 18px;
+}
+
+.rs-login-form .field-block label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #424242;
+}
+
+.rs-login-form .field-block input {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #cfcfcf;
+  border-radius: 0;
+  font-size: 14px;
+  font-family: inherit;
+  color: #333;
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.rs-login-form .field-block input:focus {
+  outline: none;
+  border-color: #aaa;
+  box-shadow: inset 0 -2px 0 #eb0000;
+}
+
+.rs-login-form .field-block input:user-invalid:not(:focus):not(:placeholder-shown) {
+  box-shadow: inset 0 -2px 0 #eb0000;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 20px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #666;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-me input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.btn-submit {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: #b8b8b8;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  font-family: inherit;
+  cursor: not-allowed;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-submit.is-ready:not(:disabled) {
+  background: #9e9e9e;
+  cursor: pointer;
+}
+
+.btn-submit.is-ready:hover:not(:disabled) {
+  background: #8a8a8a;
+}
+
+.btn-submit:disabled {
+  background: #b8b8b8;
+  cursor: not-allowed;
+}
+
+.btn-submit .btn-spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.rs-login-form .form-message {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.rs-legal {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #555;
+}
+
+.rs-legal a {
+  color: #0070d2;
+  text-decoration: none;
+}
+
+.rs-legal a:hover {
+  text-decoration: underline;
+}
+
+.rs-link-line {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.rs-link-line a {
+  color: #0070d2;
+  text-decoration: none;
+}
+
+.rs-link-line a:hover {
+  text-decoration: underline;
+}
+
+.recaptcha-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  font-size: 11px;
+  color: #555;
+  pointer-events: none;
+}
+
+.recaptcha-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #1a73e8 50%, #34a853 50%);
+  opacity: 0.9;
+}
+
+.rs-status-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rs-status-spinner {
+  margin: 8px 0 24px;
+}
+
+.rs-spinner-ring {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #0070d2;
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+.rs-status-text {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #555;
+}
+
+.rs-status-hint {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.rs-status-hint a {
+  color: #0070d2;
+  text-decoration: none;
+}
+
+.rs-status-hint a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .rs-login-card {
+    flex-direction: column;
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    min-height: 0;
+  }
+
+  .rs-login-brand {
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 32px 24px;
+  }
+
+  .rs-wordmark-main {
+    font-size: 1.85rem;
+  }
+
+  .rs-wordmark-sub {
+    font-size: 1.1rem;
+  }
+
+  .rs-login-form-pane {
+    padding: 28px 24px 32px;
   }
 }

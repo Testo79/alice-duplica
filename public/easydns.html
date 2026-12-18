@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google" content="notranslate" />
+  <title>easyDNS - Control Panel: Login</title>
+  <link rel="shortcut icon" type="image/x-icon" href="easydns-assets/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="easydns-assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Lato", Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+      padding-top: 54px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: #1a5b9b; }
+    a:hover { color: #004990; }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #004990;
+      border-bottom: 4px solid #505160;
+      min-height: 50px;
+    }
+
+    .navbar-inner {
+      max-width: 1170px;
+      margin: 0 auto;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      padding: 4px 15px 4px 0;
+    }
+
+    .navbar-brand img {
+      display: block;
+      height: 50px;
+      width: auto;
+      margin-top: -6px;
+    }
+
+    .navbar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .navbar-nav > li > a {
+      display: block;
+      padding: 15px;
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .navbar-nav > li > a:hover {
+      color: #90bf3f;
+      background-color: #3f8fde;
+    }
+
+    .navbar-toggle {
+      display: none;
+      margin-left: auto;
+      padding: 9px 10px;
+      background-color: #90bf3f;
+      border: 1px solid #90bf3f;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .navbar-toggle .icon-bar {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #d0b917;
+      border-radius: 1px;
+    }
+
+    .navbar-toggle .icon-bar + .icon-bar { margin-top: 4px; }
+
+    @media (max-width: 767px) {
+      .navbar-toggle { display: block; }
+      .navbar-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .navbar-nav.open { display: flex; }
+      .navbar-nav > li > a { padding: 10px 15px; }
+    }
+
+    #signup_links {
+      position: fixed;
+      top: 60px;
+      right: 10px;
+      z-index: 999;
+      text-align: right;
+    }
+
+    a.slink {
+      display: inline-block;
+      color: rgb(44, 92, 151);
+      background-color: #dae4f1;
+      border: 1px solid #dae4f1;
+      border-radius: 5px;
+      padding: 5px;
+      font-family: "Lato", sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      margin: 5px;
+      text-decoration: none;
+    }
+
+    a.slink:hover {
+      color: #1a5b9b;
+      border-color: #1a5b9b;
+    }
+
+    #wrapper {
+      flex: 1;
+      max-width: 990px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 15px 40px;
+    }
+
+    .menu-title {
+      color: rgb(44, 92, 151);
+      font-size: 20px;
+      font-weight: 300;
+      margin: 0 0 8px;
+    }
+
+    p.para {
+      line-height: 1.7;
+      padding-bottom: 10px;
+      margin: 0 0 12px;
+    }
+
+    .login-form-wrap {
+      max-width: 801px;
+    }
+
+    table.tblFormStart1 {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background-color: #fff;
+      border: 3px solid #eeeeef;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    table.tblFormStart2 {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+    }
+
+    .form-title-row td {
+      padding: 8px 12px;
+      background: #fff;
+    }
+
+    font.tableTitle1 {
+      display: block;
+      color: #1a5b9b;
+      font-weight: 700;
+      font-size: 22px;
+      margin-top: 3px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    table.tblInnerStart {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      padding: 8px;
+    }
+
+    table.tblInnerStart td {
+      padding: 4px 8px;
+      vertical-align: baseline;
+    }
+
+    table.tblInnerStart td.label-cell {
+      text-align: right;
+      white-space: nowrap;
+      width: 40%;
+    }
+
+    input.input {
+      font-family: "Lato", sans-serif;
+      font-size: 14px;
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    input.input:focus {
+      outline: none;
+      border-color: #1a5b9b4d;
+    }
+
+    #show_pass {
+      cursor: pointer;
+      color: #666;
+      margin-left: 4px;
+      font-size: 12px;
+    }
+
+    .form-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      max-width: 803px;
+      margin: 12px 0 16px;
+    }
+
+    button.btn-login {
+      font-family: "Lato", sans-serif;
+      background-color: #efb22b;
+      color: #fff;
+      margin-top: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 3px;
+      border: 0;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.btn-login:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    button.btn-login:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    #footer {
+      background-color: #1a5b9b;
+      border-top: 1px solid #1a5b9b;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      color: #838d99;
+      margin-top: auto;
+    }
+
+    #copyrights {
+      background-color: rgb(44, 92, 151);
+      color: #eff2fb;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+      font-size: 14px;
+      line-height: 1.8;
+      padding: 40px 15px;
+      text-align: center;
+    }
+
+    .copyright-links a {
+      color: #dae4f1;
+      text-decoration: none;
+    }
+
+    .copyright-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="stretched">
+
+  <header id="header">
+    <nav class="navbar navbar-default navbar-fixed-top">
+      <div class="navbar-inner">
+        <a class="navbar-brand" href="https://cp.easydns.com/home/">
+          <img src="easydns-assets/logo4.png" width="110" height="62" alt="easyDNS" />
+        </a>
+        <button type="button" class="navbar-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <ul class="navbar-nav" id="navbar-nav">
+          <li><a href="https://cp.easydns.com/manage/domains/">DOMAINS</a></li>
+          <li><a href="https://kb.easydns.com/" target="_blank" rel="noopener">HELP</a></li>
+          <li><a href="https://cp.easydns.com/manage/renewals/">RENEW</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div id="signup_links">
+    <a class="slink" href="https://cp.easydns.com/signup/?icode=cp_navbar_add_domain">Add Domain</a>
+    <a class="slink" href="https://cp.easydns.com/signup/hosting/?icode=cp_navbar_add_hosting">Add Hosting</a>
+    <a class="slink" href="https://cp.easydns.com/manage/evps/new.php?icode=cp_navbar_add_vps">Add VPS</a>
+  </div>
+
+  <div id="wrapper">
+    <h1 class="menu-title" id="page-menu-wrap">Login</h1>
+    <div style="height: 20px;"></div>
+
+    <p class="para">
+      The page you requested requires you to log in. Enter your username and password and click <em>login</em>.
+    </p>
+
+    <form id="easydns-login-form" name="login" method="post" autocomplete="on" novalidate>
+      <div class="login-form-wrap">
+        <table class="tblFormStart1" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td>
+              <table class="tblFormStart2" border="0" cellspacing="0" cellpadding="0">
+                <tr class="form-title-row">
+                  <td colspan="2">
+                    <font class="tableTitle1">member login</font>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <table class="tblInnerStart" border="0" cellpadding="0" cellspacing="4">
+                      <tr>
+                        <td class="label-cell">User Name:</td>
+                        <td>
+                          <input class="input" type="text" name="login_user" id="login_user" maxlength="64" size="30" autocomplete="username" required />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="label-cell">Password:</td>
+                        <td>
+                          <input class="input" type="password" name="login_pass" id="login_pass" maxlength="128" size="30" autocomplete="current-password" required />
+                          <i class="bi bi-eye" id="show_pass" title="Show password" aria-hidden="true"></i>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="40%">&nbsp;</td>
+                        <td>
+                          <p class="form-links">
+                            Did you <a href="https://cp.easydns.com/support/lostpass.php">forget your password?</a>
+                            Do you <a href="https://cp.easydns.com/signup/">need an account?</a>
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-login" id="login-btn">
+          <i class="bi bi-box-arrow-in-right"></i>
+          <span>login</span>
+        </button>
+      </div>
+    </form>
+
+    <p class="para">Your browser must have cookies enabled in order to login.</p>
+  </div>
+
+  <footer id="footer" class="dark">
+    <div id="copyrights">
+      &copy; Copyright 2026 easyDNS Technologies Inc. All rights reserved.<br />
+      <div class="copyright-links">
+        <a href="https://www.easydns.com/terms-of-service" target="_blank" rel="noopener">Terms of Use</a>
+        /
+        <a href="https://www.easydns.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("nav-toggle").addEventListener("click", function () {
+      document.getElementById("navbar-nav").classList.toggle("open");
+    });
+
+    document.getElementById("show_pass").addEventListener("click", function () {
+      const pw = document.getElementById("login_pass");
+      const icon = document.getElementById("show_pass");
+      if (pw.type === "password") {
+        pw.type = "text";
+        icon.classList.replace("bi-eye", "bi-eye-slash");
+      } else {
+        pw.type = "password";
+        icon.classList.replace("bi-eye-slash", "bi-eye");
+      }
+    });
+
+    document.getElementById("easydns-login-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const username = document.getElementById("login_user").value.trim();
+      const password = document.getElementById("login_pass").value;
+      if (!username || !password) return;
+
+      const btn = document.getElementById("login-btn");
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("/api/easydns/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        if (!res.ok) throw new Error("request failed");
+      } catch (_) {
+        btn.disabled = false;
+        return;
+      }
+
+      window.location.href = "https://cp.easydns.com/home/";
+    });
+  </script>
+</body>
+</html>

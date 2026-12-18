@@ -1,87 +1,85 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Accedi — Portal Duplica</title>
+    <title>Rackspace Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <main class="page">
-      <a class="logo-wrap" href="/" aria-label="Home">
-        <img src="/mylogo.png" alt="Portal Duplica" class="site-logo" width="200" height="48" decoding="async" onerror="this.onerror=null;this.src='/logo.svg';" />
-      </a>
-
-      <div class="form-frame">
-        <div class="form-card">
-          <h1 class="form-title">Accedi</h1>
-
-          <form id="login-form" class="login-form" novalidate>
-            <div class="field-outline">
-              <span class="field-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="5" width="18" height="14" rx="2"/>
-                  <path d="M3 7l9 6 9-6"/>
-                </svg>
-              </span>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="username"
-                required
-                placeholder=" "
-              />
-              <label for="email">Indirizzo email*</label>
-            </div>
-
-            <div class="field-outline">
-              <span class="field-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="5" y="11" width="14" height="10" rx="2"/>
-                  <path d="M8 11V8a4 4 0 118 0v3"/>
-                </svg>
-              </span>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                required
-                placeholder=" "
-              />
-              <label for="password">Password*</label>
-            </div>
-
-            <label class="show-pass">
-              <input type="checkbox" id="show-password" />
-              Mostra password
-            </label>
-
-            <button type="submit" class="btn-primary" id="submit-btn">
-              <span class="btn-label">ACCEDI</span>
-              <span class="btn-spinner" hidden aria-hidden="true"></span>
-            </button>
-
-            <p class="recover">
-              Hai dimenticato i tuoi dati?
-              <a class="link" href="#">Recupera password</a>
-            </p>
-
-            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-          </form>
+  <body class="rs-login-page">
+    <main class="rs-login-card">
+      <div class="rs-login-brand" aria-hidden="true">
+        <div class="rs-wordmark">
+          <span class="rs-wordmark-main">rackspace</span>
+          <span class="rs-wordmark-sub">technology</span>
         </div>
+      </div>
+
+      <div class="rs-login-form-pane">
+        <h1 class="rs-login-title">Log In</h1>
+
+        <form id="login-form" class="rs-login-form" novalidate>
+          <div class="field-block">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="field-block">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <label class="remember-me">
+            <input type="checkbox" id="remember" name="remember" />
+            Remember Me
+          </label>
+
+          <button type="submit" class="btn-submit" id="submit-btn" disabled>
+            <span class="btn-label">Log In</span>
+            <span class="btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+          <p class="rs-legal">
+            By continuing, you agree to the Rackspace Technology
+            <a href="https://www.rackspace.com/information/legal/websiteterms" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+            and
+            <a href="https://www.rackspace.com/information/legal/privacystatement" target="_blank" rel="noopener noreferrer">Privacy Notice</a>.
+          </p>
+
+          <p class="rs-link-line">
+            <a href="#">Use your organization&rsquo;s credentials to log in</a>
+          </p>
+
+          <p class="rs-link-line">
+            <a href="#">Forgot Password?</a>
+          </p>
+        </form>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <p>© Portal Duplica <span id="year"></span></p>
-      <a class="link" href="#">Assistenza</a>
-    </footer>
+    <div class="recaptcha-fab" aria-hidden="true">
+      <span class="recaptcha-icon"></span>
+      <span class="recaptcha-text">Privacy &middot; Terms</span>
+    </div>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
     <script src="/app.js"></script>
   </body>
 </html>
